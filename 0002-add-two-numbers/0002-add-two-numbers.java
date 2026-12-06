@@ -10,43 +10,41 @@
  */
 class Solution {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
-        ListNode d=new ListNode(-1);
-        ListNode temp=d;
+        ListNode d = new ListNode(-1);
+        ListNode ptr=d;
+        ListNode a=l1,b=l2;
         int carry=0;
-        while(l1!=null && l2!=null){
-            int num1=l1.val,num2=l2.val;
-            int data=num1+num2+carry;
-            ListNode node=new ListNode(data%10);
-            temp.next=node;
-            temp=temp.next;
-            carry=data/10;
-            l1=l1.next;
-            l2=l2.next;
+        while(a!=null && b!=null){
+            int nodeVal=a.val+b.val+carry;
+            ListNode newNode=new ListNode(nodeVal%10);
+            ptr.next=newNode;
+            ptr=ptr.next;
+            a=a.next;
+            b=b.next;
+            carry=nodeVal/10;
         }
-        while(l1!=null){
-            int num1=l1.val;
-            int data=num1+carry;
-            ListNode node=new ListNode(data%10);
-            temp.next=node;
-            temp=temp.next;
-            carry=data/10;
-            l1=l1.next;
+        while(a!=null){
+            int nodeVal=a.val+carry;
+            ListNode newNode=new ListNode(nodeVal%10);
+            ptr.next=newNode;
+            ptr=ptr.next;
+            a=a.next;
+            carry=nodeVal/10;
         }
-        while(l2!=null){
-            int num2=l2.val;
-            int data=num2+carry;
-            ListNode node=new ListNode(data%10);
-            temp.next=node;
-            temp=temp.next;
-            carry=data/10;
-            l2=l2.next;
+        while(b!=null){
+            int nodeVal=b.val+carry;
+            ListNode newNode=new ListNode(nodeVal%10);
+            ptr.next=newNode;
+            ptr=ptr.next;
+            b=b.next;
+            carry=nodeVal/10;
         }
         if(carry!=0){
-            ListNode node=new ListNode(carry);
-            temp.next=node;
-            temp=temp.next;
+            ListNode newNode=new ListNode(carry);
+            ptr.next=newNode;
+            ptr=ptr.next;
         }
-        temp.next=null;
+        ptr.next=null;
         return d.next;
     }
 }
