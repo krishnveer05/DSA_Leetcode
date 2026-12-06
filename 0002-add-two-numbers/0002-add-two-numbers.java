@@ -1,50 +1,23 @@
-/**
- * Definition for singly-linked list.
- * public class ListNode {
- *     int val;
- *     ListNode next;
- *     ListNode() {}
- *     ListNode(int val) { this.val = val; }
- *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
- * }
- */
+
 class Solution {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
-        ListNode d = new ListNode(-1);
-        ListNode ptr=d;
-        ListNode a=l1,b=l2;
-        int carry=0;
-        while(a!=null && b!=null){
-            int nodeVal=a.val+b.val+carry;
-            ListNode newNode=new ListNode(nodeVal%10);
-            ptr.next=newNode;
-            ptr=ptr.next;
-            a=a.next;
-            b=b.next;
-            carry=nodeVal/10;
+        ListNode dummy = new ListNode(-1);
+        ListNode ptr = dummy;
+        int carry = 0;
+        while (l1 != null || l2 != null || carry != 0) {
+            int sum = carry;
+            if (l1 != null) {
+                sum += l1.val;
+                l1 = l1.next;
+            }
+            if (l2 != null) {
+                sum += l2.val;
+                l2 = l2.next;
+            }
+            carry = sum / 10;
+            ptr.next = new ListNode(sum % 10);
+            ptr = ptr.next;
         }
-        while(a!=null){
-            int nodeVal=a.val+carry;
-            ListNode newNode=new ListNode(nodeVal%10);
-            ptr.next=newNode;
-            ptr=ptr.next;
-            a=a.next;
-            carry=nodeVal/10;
-        }
-        while(b!=null){
-            int nodeVal=b.val+carry;
-            ListNode newNode=new ListNode(nodeVal%10);
-            ptr.next=newNode;
-            ptr=ptr.next;
-            b=b.next;
-            carry=nodeVal/10;
-        }
-        if(carry!=0){
-            ListNode newNode=new ListNode(carry);
-            ptr.next=newNode;
-            ptr=ptr.next;
-        }
-        ptr.next=null;
-        return d.next;
+        return dummy.next;
     }
 }
