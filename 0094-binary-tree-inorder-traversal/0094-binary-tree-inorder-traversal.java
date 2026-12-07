@@ -14,15 +14,21 @@
  * }
  */
 class Solution {
-    List<Integer> ans=new ArrayList<>();
-    private void solve(TreeNode root){
-        if(root==null) return;
-        solve(root.left);
-        ans.add(root.val);
-        solve(root.right);
-    }
     public List<Integer> inorderTraversal(TreeNode root) {
-        solve(root);
+        List<Integer> ans=new ArrayList<>();
+        if(root==null) return ans;
+
+        Stack<TreeNode> st=new Stack<>();
+        TreeNode curr=root;
+        while(curr!=null || !st.isEmpty()){
+            while(curr!=null){
+                st.add(curr);
+                curr=curr.left;
+            }
+            ans.add(st.peek().val);
+            curr=st.peek().right;
+            st.pop();
+        }
         return ans;
     }
 }
