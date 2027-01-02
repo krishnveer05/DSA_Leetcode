@@ -3,8 +3,6 @@ class Solution:
 
         if x<0:
             return False
-        if x==0:
-            return True
 
         act,rev=x,0
         while not x==0:
